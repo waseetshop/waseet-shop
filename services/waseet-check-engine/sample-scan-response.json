@@ -1,0 +1,30 @@
+{
+  "reportId": "WC-SPIKE-000001",
+  "reportToken": "spike_example_not_public",
+  "status": "partial",
+  "url": "https://www.waseet-shop.com/",
+  "createdAt": "2026-12-13T19:39:23.145Z",
+  "scoreVersion": "1.0",
+  "overallScore": null,
+  "scores": {
+    "performance": null,
+    "mobile": null,
+    "seo": null,
+    "security": null,
+    "ux": null,
+    "cta": null,
+    "contact": null
+  },
+  "rawMetrics": {
+    "httpStatus": 200,
+    "htmlBytes": 92265,
+    "finalUrl": "https://www.waseet-shop.com/",
+    "title": "وسيط شوب | تصميم وتطوير المواقع والمنصات الرقمية",
+    "connectedAddress": "64.29.17.1",
+    "pageSpeed": null
+  },
+  "notices": [
+    "تعذر قياس مؤشرات الأداء في هذا التشغيل؛ لم تُحتسب درجة الأداء.",
+    "اختبار الطابور الحي ينتظر تهيئة بيانات QStash."
+  ]
+}

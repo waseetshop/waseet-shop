@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ContactForm from "./contact-form";
 
 const services = [
@@ -258,6 +259,16 @@ export default function Home() {
             </a>
           ))}
         </div>
+      </section>
+
+      <section className="home-check" aria-labelledby="home-check-title">
+        <div className="home-check-mark" aria-hidden="true"><i /><i /></div>
+        <div>
+          <p translate="no">WASEET CHECK</p>
+          <h2 id="home-check-title">هل موقعك يؤدي دوره فعلًا؟</h2>
+          <span>افحص موقعك مجانًا واكتشف أهم فرص التحسين في الأداء وتجربة المستخدم وSEO والأمان.</span>
+        </div>
+        <Link href="/check">افحص موقعي <b aria-hidden="true">←</b></Link>
       </section>
 
       <section className="about section" id="why">

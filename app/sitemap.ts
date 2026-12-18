@@ -5,6 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.waseet-shop.com
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", priority: 1, changeFrequency: "weekly" as const },
+    { path: "/check", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/services/corporate-websites", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/services/ecommerce", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/services/web-applications", priority: 0.9, changeFrequency: "monthly" as const },

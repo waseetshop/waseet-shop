@@ -1,0 +1,30 @@
+{
+  "target": "https://www.waseet-shop.com/",
+  "runtime": "v24.11.1",
+  "generatedAt": "2026-12-13T19:39:23.145Z",
+  "checks": {
+    "safeFetch": {
+      "status": "passed",
+      "durationMs": 393,
+      "data": {
+        "requestedUrl": "https://www.waseet-shop.com/",
+        "finalUrl": "https://www.waseet-shop.com/",
+        "status": 200,
+        "bytes": 92265,
+        "redirects": [],
+        "connectedAddress": "64.29.17.1",
+        "title": "وسيط شوب | تصميم وتطوير المواقع والمنصات الرقمية"
+      }
+    },
+    "pageSpeed": {
+      "status": "failed",
+      "durationMs": 393,
+      "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+    },
+    "qstash": {
+      "status": "blocked",
+      "durationMs": 0,
+      "error": "QSTASH_TOKEN is not configured"
+    }
+  }
+}
