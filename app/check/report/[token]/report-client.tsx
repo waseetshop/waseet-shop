@@ -59,6 +59,7 @@ export default function ReportClient({ token }: { token: string }) {
   const [leadError, setLeadError] = useState("");
   const [shareMessage, setShareMessage] = useState("");
   const [rescanMessage, setRescanMessage] = useState("");
+  const [rescanPending, setRescanPending] = useState(false);
   const [stickyVisible, setStickyVisible] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const ctaRef = useRef<HTMLElement>(null);
@@ -152,19 +153,28 @@ export default function ReportClient({ token }: { token: string }) {
   }
 
   async function rescan() {
-    if (!rescanReady || !data) return;
+    if (!rescanReady || !data || rescanPending) return;
+    setRescanPending(true);
     setRescanMessage("جارٍ إنشاء فحص جديد…");
     track("rescan_clicked", { score, source: "report" });
     try {
       const result = await createScan(data.report.url, { force: true, source: "report_rescan" });
       router.push(`/check/report/${encodeURIComponent(result.reportToken)}`);
-    } catch (rescanError) { setRescanMessage(friendlyError(rescanError)); }
+    } catch (rescanError) {
+      setRescanMessage(friendlyError(rescanError));
+      setRescanPending(false);
+    }
   }
 
   return (
     <main className="check-app report-page" id="main-content">
       <a className="skip-link" href="#report-summary">انتقل إلى نتيجة التقرير</a>
-      <CheckHeader />
+      <CheckHeader
+        onRescan={rescan}
+        rescanDisabled={!rescanReady}
+        rescanPending={rescanPending}
+        rescanTitle={rescanReady ? "إنشاء فحص جديد للموقع نفسه" : `يمكن إعادة الفحص بعد ${formatDate(data.report.rescanAvailableAt)}`}
+      />
       <section className="report-hero" id="report-summary">
         <div className="report-meta">
           <p className="check-eyebrow" translate="no"><span /> WASEET CHECK REPORT</p>
